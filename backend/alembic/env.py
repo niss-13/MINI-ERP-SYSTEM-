@@ -7,6 +7,7 @@ from alembic import context
 
 from app.database.session import Base
 from app.models.user import User
+from app.models.employee import Employee
 
 from app.core.config import DATABASE_URL
 

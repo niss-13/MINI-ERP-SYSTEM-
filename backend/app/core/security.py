@@ -3,6 +3,9 @@ from datetime import datetime, timedelta, timezone
 from app.core.config import SECRET_KEY
 from passlib.context import CryptContext
 
+import secrets
+import string
+
 pwd_context = CryptContext(
     schemes=["bcrypt"],
     deprecated="auto"
@@ -44,3 +47,13 @@ def verify_access_token(token: str):
 
     except Exception:
         return None
+
+
+def generate_temporary_password():
+    characters = string.ascii_letters + string.digits + "!@#$%"
+
+    password = ''.join(
+        secrets.choice(characters) for _ in range(12)
+    )
+
+    return password
