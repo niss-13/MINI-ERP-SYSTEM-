@@ -5,6 +5,7 @@ from app.schemas.department import DepartmentResponse
 
 
 class EmployeeCreate(BaseModel):
+    user_id: int
     employee_code: str
     first_name: str
     last_name: str

@@ -21,7 +21,7 @@ class Employee(Base):
         Integer,
         ForeignKey("users.id"),
         unique=True,
-        nullable=True
+        nullable=False
     )
 
     user = relationship("User", back_populates="employee")
