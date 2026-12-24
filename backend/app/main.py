@@ -7,6 +7,8 @@ from app.routes.employees import router as employees_router
 
 from app.models.department import Department
 from app.routes.departments import router as departments_router
+from app.routes.categories import router as categories_router
+from app.routes.products import router as products_router
 
 app = FastAPI(
     title="Mini ERP Management System",
@@ -18,6 +20,8 @@ app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(employees_router)
 app.include_router(departments_router)
+app.include_router(categories_router)
+app.include_router(products_router)
 
 
 @app.get("/")

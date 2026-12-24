@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 
-class CategotyCreate(BaseModel):
+class CategoryCreate(BaseModel):
     name: str
     description: str | None = None
 
