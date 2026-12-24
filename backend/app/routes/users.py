@@ -78,50 +78,34 @@ def get_users(
     return users
 
 
-@router.patch("/{user_id}/deactivate")
-def deactivate_user(
+@router.patch("/{user_id}/status")
+def update_user_status(
     user_id: int,
+    is_active: bool,
     db: Session = Depends(get_db),
     current_admin: User = Depends(get_authorized_admin)
-
 ):
     user = db.query(User).filter(
         User.id == user_id
     ).first()
 
     if user is None:
-        raise HTTPException(status_code=404, detail="User not found")
-
-    if user.id == current_admin.id:
         raise HTTPException(
-            status_code=400, detail="You cannot deactivate your own account")
+            status_code=404,
+            detail="User not found"
+        )
 
-    user.is_active = False
+    if user.id == current_admin.id and is_active is False:
+        raise HTTPException(
+            status_code=400,
+            detail="You cannot deactivate your own account"
+        )
+
+    user.is_active = is_active
+
     db.commit()
     db.refresh(user)
 
     return {
-        "message": "User deactivated successfully"
-    }
-
-
-@router.patch("/{user_id}/activate")
-def activate_user(
-    user_id: int,
-    db: Session = Depends(get_db),
-    current_admin: User = Depends(get_authorized_admin)
-):
-    user = db.query(User).filter(
-        User.id == user_id
-    ).first()
-
-    if user is None:
-        raise HTTPException(status_code=404, detail="User not found")
-
-    user.is_active = True
-    db.commit()
-    db.refresh(user)
-
-    return {
-        "message": "User activated successfully"
+        "message": f"User status updated to {'Active' if is_active else 'Inactive'}"
     }

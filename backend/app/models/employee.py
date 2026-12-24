@@ -25,3 +25,11 @@ class Employee(Base):
     )
 
     user = relationship("User", back_populates="employee")
+
+    department_id = Column(
+        Integer,
+        ForeignKey("departments.id"),
+        nullable=True
+    )
+
+    department = relationship("Department", back_populates="employees")
