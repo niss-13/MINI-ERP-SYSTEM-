@@ -11,6 +11,22 @@ from app.models.employee import Employee
 from app.models.department import Department
 from app.models.category import Category
 from app.models.product import Product
+from app.models.stock_history import StockHistory
+
+# Import Customer so Alembic can detect its database table
+from app.models.customer import Customer
+
+# Import Supplier so Alembic can detect its database table
+from app.models.supplier import Supplier
+
+# Import Purchase models so Alembic detects their tables
+from app.models.purchase import Purchase
+from app.models.purchase_item import PurchaseItem
+
+from app.models.sale import Sale
+from app.models.sale_item import SaleItem
+
+from app.models.invoice import Invoice
 
 from app.core.config import DATABASE_URL
 

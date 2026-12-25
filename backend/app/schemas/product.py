@@ -8,8 +8,8 @@ class ProductCreate(BaseModel):
     description: str | None = None
     purchase_price: Decimal = Field(ge=0)
     selling_price: Decimal = Field(ge=0)
-    stock_quantity: int = Field(defualt=0, ge=0)
-    minimum_stock_level: int = Field(defuat=5, ge=0)
+    stock_quantity: int = Field(default=0, ge=0)
+    minimum_stock_level: int = Field(default=5, ge=0)
     category_id: int
 
 
@@ -33,3 +33,8 @@ class ProductUpdate(BaseModel):
     purchase_price: Decimal | None = Field(default=None, ge=0)
     selling_price: Decimal | None = Field(default=None, ge=0)
     minimum_stock_level: int | None = Field(default=None, ge=0)
+
+
+class StockAdjustment(BaseModel):
+    action: str
+    quantity: int = Field(gt=0)

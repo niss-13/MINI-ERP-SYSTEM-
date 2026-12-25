@@ -76,3 +76,16 @@ def get_authorized_employee(
         raise HTTPException(status_code=403, detail="Employee access required")
 
     return current_user
+
+
+def get_admin_or_manager(
+    current_user: User = Depends(check_password_change)
+):
+    # Allow only Admin and Manager roles
+    if current_user.role not in ["Admin", "Manager"]:
+        raise HTTPException(
+            status_code=403,
+            detail="Admin or Manager access required"
+        )
+
+    return current_user

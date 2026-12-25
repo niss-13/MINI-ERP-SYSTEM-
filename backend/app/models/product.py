@@ -20,3 +20,8 @@ class Product(Base):
     category_id = Column(Integer, ForeignKey("categories.id"), nullable=False)
 
     category = relationship("Category", back_populates="products")
+
+    stock_history = relationship(
+        "StockHistory",
+        back_populates="product"
+    )
